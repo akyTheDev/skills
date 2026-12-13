@@ -1,0 +1,15 @@
+{
+  "name": "akyTheDev",
+  "description": "Workflow skills by akyTheDev.",
+  "owner": {
+    "name": "akyTheDev",
+    "email": "aky.dev@proton.me"
+  },
+  "plugins": [
+    {
+      "name": "aky",
+      "source": "./",
+      "description": "akyTheDev's workflow skills: grill a plan, split it into tasks, build them test-first, review them, wrap up."
+    }
+  ]
+}
