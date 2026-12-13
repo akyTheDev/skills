@@ -1,0 +1,11 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "aky",
+  "version": "0.1.0",
+  "description": "akyTheDev's workflow skills: grill a plan, split it into tasks, build them test-first, review them, wrap up.",
+  "author": {
+    "name": "akyTheDev",
+    "email": "aky.dev@proton.me"
+  },
+  "license": "MIT"
+}
