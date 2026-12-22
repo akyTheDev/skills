@@ -3,7 +3,7 @@
 # aky
 
 **From a fuzzy idea to reviewed pull requests.**<br>
-Six Claude Code skills that grill a plan, split it into pull requests, build them test-first, review them and wrap the work up.
+Seven Claude Code skills that grill a plan, split it into pull requests, open them in Linear, build them test-first, review them and wrap the work up.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#install)
@@ -23,11 +23,12 @@ flowchart LR
   R -- "approved, next task" --> D
   R -- "all tasks done" --> W["<b>wrap-up</b><br/>the closing document"]
   T(["<b>tdd</b>"]) -.- D
+  S -.-> L(["<b>to-linear</b><br/>optional: open the issues"])
 
   classDef step fill:#eef2ff,stroke:#3b5bdb,stroke-width:1.5px,color:#10204d
   classDef helper fill:#f4f5f8,stroke:#8a93a6,stroke-width:1.5px,color:#1f2430
   class G,S,D,R,W step
-  class T helper
+  class T,L helper
 ```
 
 | Step | You type | You get |
@@ -38,7 +39,7 @@ flowchart LR
 | 4. Review | `/aky:review 20` | A report on spec, standards and tests from three reviewers that read the code but never run it |
 | 5. Close | `/aky:wrap-up` | `WRAPUP.md`: a short summary, architecture and flow diagrams, and what's still open |
 
-Steps 3 and 4 repeat for every task. Everything is written in your language, and every file stays short.
+Steps 3 and 4 repeat for every task. If your team tracks work in Linear, run `/aky:to-linear` after step 2 to open the plan there. Everything is written in your language, and every file stays short.
 
 ## What ends up in your repo
 
@@ -50,6 +51,7 @@ akythedev-tasks/
     ├── 20-csv-parse.md
     ├── 30-mapping-wizard.md
     ├── STATUS.md             ← rebuilt by a script on every status change
+    ├── linear.md             ← to-linear: which task is which issue
     ├── reviews/
     │   └── 20-review.md      ← review
     └── WRAPUP.md             ← wrap-up
@@ -124,6 +126,21 @@ flowchart LR
 
 <sub>Green: done · Blue: in review · Yellow: in progress · Grey: open</sub>
 
+### `to-linear` · open the plan in Linear
+
+Optional. Opens one main issue for the work and a sub-issue for every task file. It lists your projects, the team's cycles and its members so you can pick, asks which language to write the issues in, then shows a preview and creates nothing until you say yes.
+
+Every sub-issue starts with a short name for the feature and the task number, so a crowded cycle stays readable:
+
+```
+Product catalog import
+├── [Catalog][10] Skeleton
+├── [Catalog][20] CSV upload and parse
+└── [Catalog][30] Mapping wizard
+```
+
+Dependencies become "blocked by" relations. `linear.md` remembers which task is which issue, so if you add task 25 later, running it again opens only that one.
+
 ### `do-task` · build it, then stop
 
 Picks the next task that can start (or the one you name), asks which branch to use, and works through the criteria one by one with `tdd`, ticking each box as it goes. It runs only the tests the change needs, asks before running the full suite, and stops for your review. Next time, it asks whether you approved the last task before starting a new one.
@@ -166,7 +183,7 @@ Other agents (Codex, Cursor and others):
 npx skills add akyTheDev/skills
 ```
 
-`split-steps` builds `STATUS.md` with Python 3, which ships with macOS and most Linux distributions.
+`split-steps` builds `STATUS.md` with Python 3, which ships with macOS and most Linux distributions. `to-linear` needs the Linear MCP server or connector.
 
 ## Principles
 
@@ -174,7 +191,7 @@ npx skills add akyTheDev/skills
 - **One task is one pull request**, small enough to review in one sitting.
 - **Short files.** One line per decision, one line per step, no filler.
 - **The project's conventions win.** Tests and code follow what the repository already does.
-- **Nothing leaves your machine without a yes.** No cloud commands, no pushes, no commits.
+- **Nothing leaves your machine without a yes.** No cloud commands, no pushes, no commits, no Linear issues.
 
 ## Thanks
 
