@@ -63,4 +63,4 @@ If the folder already exists:
 
 ## 5. Finish
 
-Show the path to `STATUS.md`, say which tasks can start right away, and suggest `do-task` for the first one.
+Show the path to `STATUS.md`, say which tasks can start right away, and suggest `do-task` for the first one. If Linear tools are connected, mention that `to-linear` can open the tasks there first.
