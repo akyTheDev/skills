@@ -8,6 +8,10 @@ Seven Claude Code skills that grill a plan, split it into pull requests, open th
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#install)
 
+[![aky demo: grill-me asks about the plan, split-steps writes one task per pull request, do-task builds the first one test-first, review finds a planted bug and iz.nvim shows it next to the code](demo/aky-demo.gif)](demo/aky-demo.mp4)
+
+*From an idea to a reviewed change in about a minute. Waits are sped up, and the bug the review finds was planted. Click for the full-resolution video.*
+
 </div>
 
 ---
