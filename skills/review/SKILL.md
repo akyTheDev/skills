@@ -17,7 +17,13 @@ Every part of the argument is optional:
 - **Default:** the uncommitted changes. Use `git status --short` and `git diff HEAD`; untracked files count as new files.
 - **`branch`:** everything since the branch left the default branch: `git diff $(git merge-base HEAD <default-branch>)` plus any uncommitted changes.
 
-Stop if there is nothing to review. Otherwise write the diff to `.git/aky-review/diff.patch` and the list of changed and new files to `.git/aky-review/files.txt`. These live inside `.git/`, so they never show up as changes.
+Stop if there is nothing to review. Otherwise write three files, replacing any left from an earlier review:
+
+- `akythedev-tasks/.review/.gitignore`, holding only `*`, so the folder never shows up as a change
+- `akythedev-tasks/.review/diff.patch`: the diff
+- `akythedev-tasks/.review/files.txt`: the changed and new files, one per line
+
+Don't put them under `.git/`: Claude Code protects that folder and stops to ask for permission.
 
 ## 2. Find the spec
 
