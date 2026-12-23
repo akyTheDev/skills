@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "aky",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "akyTheDev's workflow skills: grill a plan, split it into tasks, build them test-first, review them, wrap up.",
   "author": {
     "name": "akyTheDev",

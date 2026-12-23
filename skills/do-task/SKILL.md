@@ -1,6 +1,8 @@
 ---
 name: do-task
-description: Works through one task file from akythedev-tasks/<work-name>/. Picks the next task (or the one the user names), implements it acceptance criterion by criterion, ticks the checkboxes, runs only the tests the change needs, then stops for review. Use when the user says "do task 20", "next task", "sıradaki task'ı yap", "20'yi yap" or "devam et" on a split-steps plan.
+description: Works through one task file of a split-steps plan in akythedev-tasks/. Picks the next task (or the one the user names), implements it acceptance criterion by criterion, ticks the checkboxes, runs only the tests the change needs, then stops for review. Use when the user says "do task 20", "next task", "sıradaki task'ı yap", "20'yi yap" or "devam et" on a split-steps plan.
+argument-hint: "[task number]"
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/tdd/**) Bash(python3 "${CLAUDE_SKILL_DIR}/../split-steps/scripts/build_status.py" *) Bash(python3 ${CLAUDE_PLUGIN_ROOT}/skills/split-steps/scripts/build_status.py *)
 ---
 
 Implement one task from a plan written by `split-steps`, then stop so the user can review it. Talk to the user in their language.
@@ -18,8 +20,10 @@ These rules hold for the whole task, whatever the task file says.
 `STATUS.md` is never edited by hand. Whenever this skill changes a task's status line, run the script that ships with split-steps:
 
 ```
-python3 <this skill's folder>/../split-steps/scripts/build_status.py akythedev-tasks/<work-name>
+python3 "${CLAUDE_SKILL_DIR}/../split-steps/scripts/build_status.py" akythedev-tasks/<work-name>
 ```
+
+Run it exactly as written and as a command of its own, so it needs no approval. The script is in the `split-steps` skill, next to this skill's own folder.
 
 ## 1. Find the work and the task
 
