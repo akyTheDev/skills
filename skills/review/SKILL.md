@@ -2,6 +2,7 @@
 name: review
 description: Reviews code changes on three axes - Spec (does it do what the task asked), Standards (does it follow the project and the language) and Tests (are the tests right and enough) - with three read-only reviewer agents that only read the code. Writes a concise report and can also send the findings to iz.nvim. Use when the user says "review", "review 20", "review iz", "kodu incele", or after do-task finishes a task.
 argument-hint: "[task number] [iz] [branch]"
+allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**) Read(/${CLAUDE_PLUGIN_ROOT}/skills/tdd/**)
 ---
 
 Review changes the way a senior reviewer would: by reading them. Three reviewer agents each take one axis, read the code without running anything, and report back. You collect their findings into one short report. You don't edit code.
@@ -34,12 +35,16 @@ Also note the project's written standards: `CLAUDE.md`, `CONTRIBUTING.md`, linte
 
 ## 3. Start the reviewers
 
-Start three `reviewer` agents at once, one per axis. Give each:
+Start three `aky:reviewer` agents at once, one per axis. If that agent isn't available, because the skill was installed without the plugin, use three general-purpose subagents and tell them to only read: no edits, no commands. If you can't start subagents, work through the axes yourself, one at a time.
+
+Give each:
 
 - its axis file: [axes/spec.md](axes/spec.md), [axes/standards.md](axes/standards.md) or [axes/tests.md](axes/tests.md), as an absolute path
+- [finding-format.md](finding-format.md), the format to answer in, as an absolute path
 - the paths to `diff.patch` and `files.txt`
 - for Spec, the task file and `decisions.md`, or the intent in a few sentences
 - for Standards, the standards files you found
+- for Tests, the rules to judge by, as absolute paths: [the tdd skill](../tdd/SKILL.md) and the file for the language, [go.md](../tdd/go.md), [python.md](../tdd/python.md) or [typescript.md](../tdd/typescript.md)
 - the language to write findings in: the user's
 
 ## 4. Build the report

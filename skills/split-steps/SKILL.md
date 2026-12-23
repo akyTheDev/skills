@@ -1,6 +1,7 @@
 ---
 name: split-steps
-description: Splits a settled plan into task files under akythedev-tasks/<work-name>/, one file per pull request, each with acceptance criteria and checkbox steps, plus a STATUS.md with a dependency diagram. Use after grill-me, or when the user asks to break work into tasks, stages or steps ("işi aşamalara böl", "split this into tasks").
+description: Splits a settled plan into task files in an akythedev-tasks folder, one file per pull request, each with acceptance criteria and checkbox steps, plus a STATUS.md with a dependency diagram. Use after grill-me, or when the user asks to break work into tasks, stages or steps ("işi aşamalara böl", "split this into tasks").
+allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/build_status.py" *) Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/build_status.py *)
 ---
 
 Turn a settled plan into task files the user can work through one pull request at a time. Write everything in the user's language; code, file and type names stay as they are in the codebase.
@@ -39,7 +40,7 @@ Sizing rules:
 Once the outline is approved, create `akythedev-tasks/<work-name>/`:
 
 - `NN-<slug>.md` for each task, following [task-format.md](task-format.md)
-- `STATUS.md`, built by the script: `python3 <this skill's folder>/scripts/build_status.py akythedev-tasks/<work-name>`. Never write it by hand. See [status-format.md](status-format.md) for what it produces.
+- `STATUS.md`, built by the script in this skill's folder: `python3 "${CLAUDE_SKILL_DIR}/scripts/build_status.py" akythedev-tasks/<work-name>`. Run it exactly as written and as a command of its own, so it needs no approval. Never write it by hand. See [status-format.md](status-format.md) for what it produces.
 - `README.md`, only if the user asked for it
 
 Rules for task files:

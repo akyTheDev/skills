@@ -1,6 +1,7 @@
 ---
 name: wrap-up
-description: Writes the closing document for a piece of work planned with split-steps, akythedev-tasks/<work-name>/WRAPUP.md - a short summary for anyone, then architecture and flow diagrams, a map of where things live, key decisions, how to run it and what is still open, for whoever maintains it next. Use when the work is finished or the user says "wrap up", "işi kapat", "proje sonu raporu".
+description: Writes the closing document for a piece of work planned with split-steps. The WRAPUP.md in its akythedev-tasks folder has a short summary for anyone, then architecture and flow diagrams, a map of where things live, key decisions, how to run it and what is still open, for whoever maintains it next. Use when the work is finished or the user says "wrap up", "işi kapat", "proje sonu raporu".
+allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**) Bash(python3 "${CLAUDE_SKILL_DIR}/../split-steps/scripts/build_status.py" *) Bash(python3 ${CLAUDE_PLUGIN_ROOT}/skills/split-steps/scripts/build_status.py *)
 ---
 
 Write the document someone needs to understand and keep working on what was built. The top is for anyone who wants the gist; the rest is for the developer who maintains it next, possibly the user months from now. Write in the user's language.
@@ -35,7 +36,9 @@ Keep it concise: someone should read it in five minutes. A few lines per section
 Run the status script so `STATUS.md` links to the wrap-up:
 
 ```
-python3 <this skill's folder>/../split-steps/scripts/build_status.py akythedev-tasks/<work-name>
+python3 "${CLAUDE_SKILL_DIR}/../split-steps/scripts/build_status.py" akythedev-tasks/<work-name>
 ```
+
+Run it exactly as written and as a command of its own, so it needs no approval. The script is in the `split-steps` skill, next to this skill's own folder.
 
 Then show the path to `WRAPUP.md` and list anything you couldn't verify from the code.

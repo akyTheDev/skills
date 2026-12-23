@@ -2,7 +2,7 @@
 
 Are the tests right, and are they enough without being too many?
 
-Judge them by the rules of the `tdd` skill ([../../tdd/SKILL.md](../../tdd/SKILL.md)) and its language file ([go.md](../../tdd/go.md), [python.md](../../tdd/python.md), [typescript.md](../../tdd/typescript.md)), and by how the project already writes tests. You only read: judge coverage by reading the code's branches against the tests, not by running anything.
+Judge them by the `tdd` rules and the language file the prompt points you to, and by how the project already writes tests. You only read: judge coverage by reading the code's branches against the tests, not by running anything.
 
 Look for:
 
